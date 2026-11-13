@@ -280,8 +280,6 @@
       padding-top: 135px;
     }
 
-    .gem-slideshow,
-    .slideshow-preloader {}
 
     .block-content:last-of-type {
       padding-bottom: 110px;
@@ -327,9 +325,7 @@
         margin-top: 0px;
       }
 
-      .block-content {}
 
-      .block-content:last-of-type {}
 
       #top-area {
         display: block;
@@ -356,9 +352,7 @@
         margin-top: 0px;
       }
 
-      .block-content {}
 
-      .block-content:last-of-type {}
 
       #top-area {
         display: none;
@@ -2792,8 +2786,8 @@ html, body {
     (function () {
       function isTouchDevice() {
         return (('ontouchstart' in window) ||
-          (navigator.MaxTouchPoints > 0) ||
-          (navigator.msMaxTouchPoints > 0));
+          ((navigator.maxTouchPoints > 0 || navigator["MaxTouchPoints"] > 0)) ||
+          ((navigator["msMaxTouchPoints"] > 0)));
       }
 
       window.gemSettings.isTouch = isTouchDevice();
@@ -2802,7 +2796,7 @@ html, body {
         var ua = navigator.userAgent.toLowerCase(),
           platform = navigator.platform.toLowerCase(),
           UA = ua.match(/(opera|ie|firefox|chrome|version)[\s\/:]([\w\d\.]+)?.*?(safari|version[\s\/:]([\w\d\.]+)|$)/) || [null, 'unknown', 0],
-          mode = UA[1] == 'ie' && document.documentMode;
+          mode = UA[1] == 'ie' && document["documentMode"];
 
         window.gemBrowser = {
           name: (UA[1] == 'version') ? UA[3] : UA[1],
@@ -3193,7 +3187,7 @@ html, body {
                 <h1 style="color:#ffffff;"> Radiant Warmer</h1>
               </div>
               <div style="display:flex;gap:12px;flex-wrap:wrap;"><a class="pw-page-brochure-btn"
-                  href="../../wp-content/uploads/catalogues/infant radient warmer broucher 2026.pdf" target="_blank"
+                  href="../../wp-content/uploads/catalogues/infant%20radient%20warmer%20broucher%202026.pdf" target="_blank"
                   rel="noopener" download
                   style="display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:13px 28px;border-radius:999px;background:linear-gradient(135deg, #25D366 0%, #128C7E 100%) !important;color:#FFFFFF !important;font-weight:800;font-size:15.5px;text-decoration:none;box-shadow:0 8px 24px rgba(37, 211, 102, 0.38) !important;border:1px solid rgba(255,255,255,.2);"><svg
                     viewBox="0 0 24 24" fill="none" width="16" height="16">
