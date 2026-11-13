@@ -76,9 +76,7 @@
       '  <div class="mw-utility-container">' +
       '    <div class="mw-utility-left">' +
       '      <span class="mw-utility-label">Contact Us:</span>' +
-      '      <a href="tel:+911142384365" class="mw-utility-phone">+91-11-4238-4365</a>' +
-      '      <span class="mw-utility-divider">|</span>' +
-      '      <a href="tel:+918383868178" class="mw-utility-phone mw-utility-phone-extra">+91-8383868178</a>' +
+      '      <a href="tel:+918383868178" class="mw-utility-phone">+91-8383868178</a>' +
       '    </div>' +
       '    <div class="mw-utility-right">' +
       '      <span class="mw-utility-tagline">Medical Equipment Manufacturer in India</span>' +
