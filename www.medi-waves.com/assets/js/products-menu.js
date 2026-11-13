@@ -162,10 +162,30 @@
     });
   }
 
+  // 4) Ensure Certificates Link is Present in Mobile Navigation Drawer
+  function ensureMobileCertificates() {
+    var drawer = document.querySelector(".mobile-drawer-body");
+    if (!drawer) return;
+    var exists = drawer.querySelector('a[href*="/certificates/"]');
+    if (!exists) {
+      var contactLink = drawer.querySelector('a[href*="/contact/"]');
+      var certLink = document.createElement("a");
+      certLink.className = "mobile-link";
+      certLink.href = "/certificates/";
+      certLink.textContent = "Certificates";
+      if (contactLink) {
+        drawer.insertBefore(certLink, contactLink);
+      } else {
+        drawer.appendChild(certLink);
+      }
+    }
+  }
+
   function init() {
     mountDropdown();
     mountUtilityBar();
     sanitizeNavbar();
+    ensureMobileCertificates();
     ensureStylesheet("/assets/css/quote-modal.css");
     ensureScript("/assets/js/quote-modal.js");
   }
