@@ -2092,6 +2092,355 @@
   <link rel="stylesheet" href="/assets/css/site-search.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="/assets/css/quote-modal.css">
+<style id="mw-product-responsive">
+/* ============ MEDIWAVES PRODUCT PAGE MOBILE RESPONSIVE ENGINE ============ */
+html, body {
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+}
+
+/* Base table normalization inside product containers */
+.elementor-container table,
+.entry-content table {
+  width: 100% !important;
+  max-width: 100% !important;
+  border-collapse: collapse !important;
+  margin: 8px 0 !important;
+  border: none !important;
+}
+
+/* 2-column key-value tables stay clean table layout */
+.elementor-container table:not(:has(td:nth-child(3))),
+.entry-content table:not(:has(td:nth-child(3))) {
+  display: table !important;
+  table-layout: fixed !important;
+  overflow: visible !important;
+}
+.elementor-container table:not(:has(td:nth-child(3))) tbody,
+.entry-content table:not(:has(td:nth-child(3))) tbody {
+  display: table-row-group !important;
+}
+.elementor-container table:not(:has(td:nth-child(3))) tr,
+.entry-content table:not(:has(td:nth-child(3))) tr {
+  display: table-row !important;
+  border: none !important;
+}
+.elementor-container table:not(:has(td:nth-child(3))) td,
+.entry-content table:not(:has(td:nth-child(3))) td {
+  display: table-cell !important;
+  padding: 8px 4px !important;
+  font-size: 12.8px !important;
+  line-height: 1.4 !important;
+  border: none !important;
+  border-bottom: 1px solid #E4EAF0 !important;
+  vertical-align: middle !important;
+  word-break: break-word !important;
+}
+.elementor-container table:not(:has(td:nth-child(3))) tr td:first-child,
+.entry-content table:not(:has(td:nth-child(3))) tr td:first-child {
+  width: 52% !important;
+  font-weight: 600 !important;
+  color: #0B1F3A !important;
+  text-align: left !important;
+  padding-right: 8px !important;
+}
+.elementor-container table:not(:has(td:nth-child(3))) tr td:last-child,
+.entry-content table:not(:has(td:nth-child(3))) tr td:last-child {
+  width: 48% !important;
+  text-align: right !important;
+  font-weight: 700 !important;
+  color: #155EEF !important;
+  padding-left: 8px !important;
+}
+.elementor-container table:not(:has(td:nth-child(3))) tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* Multi-column tables (3+ columns) touch scrolling */
+.elementor-container table:has(td:nth-child(3)),
+.entry-content table:has(td:nth-child(3)) {
+  display: block !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  white-space: nowrap !important;
+  border: 1px solid #E4EAF0 !important;
+  border-radius: 12px !important;
+  padding: 4px !important;
+}
+.elementor-container table:has(td:nth-child(3)) td,
+.elementor-container table:has(td:nth-child(3)) th,
+.entry-content table:has(td:nth-child(3)) td,
+.entry-content table:has(td:nth-child(3)) th {
+  display: table-cell !important;
+  padding: 8px 12px !important;
+  font-size: 12.5px !important;
+  border: 1px solid #E4EAF0 !important;
+  text-align: left !important;
+  width: auto !important;
+  white-space: nowrap !important;
+}
+
+/* Video & Carousel responsive safety */
+.elementor-widget-video .elementor-video-wrapper,
+.elementor-widget-video iframe,
+.elementor-widget-video video {
+  max-width: 100% !important;
+  border-radius: 14px !important;
+}
+.elementor-widget-image-carousel .swiper,
+.elementor-widget-image-carousel .elementor-image-carousel-wrapper {
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+/* TABLET BREAKPOINT (< 992px) */
+@media (max-width: 991px) {
+  #page-title {
+    padding-top: 54px !important;
+    padding-bottom: 28px !important;
+  }
+  #page-title h1, #page-title .title-rich-content {
+    font-size: clamp(22px, 4.5vw, 32px) !important;
+    line-height: 1.25 !important;
+  }
+  .elementor-container.elementor-column-gap-thegem {
+    padding: 24px !important;
+    border-radius: 20px !important;
+    margin: 0 auto 30px !important;
+  }
+  .elementor-container.elementor-column-gap-thegem .elementor-row {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    height: auto !important;
+    gap: 24px !important;
+    margin: 0 !important;
+  }
+  .elementor-container.elementor-column-gap-thegem .elementor-column,
+  .elementor-container.elementor-column-gap-thegem .elementor-col-50,
+  .elementor-container.elementor-column-gap-thegem .elementor-col-100 {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .styled-image-wrapper {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+  .gem-image.gem-wrapbox {
+    width: 100% !important;
+    max-width: 440px !important;
+    margin: 0 auto !important;
+  }
+}
+
+/* MOBILE PHONES (< 768px) */
+@media (max-width: 767px) {
+  #page-title {
+    padding: 44px 16px 22px !important;
+  }
+  #page-title h1, #page-title .title-rich-content {
+    font-size: clamp(20px, 5.5vw, 26px) !important;
+    margin-bottom: 8px !important;
+    line-height: 1.25 !important;
+    word-break: break-word !important;
+  }
+  body .page-title-block .breadcrumbs-container {
+    margin-top: 6px !important;
+  }
+  body .breadcrumbs {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    word-break: break-word !important;
+  }
+  .block-content {
+    padding-top: 18px !important;
+    padding-bottom: 24px !important;
+  }
+  .block-content:last-of-type {
+    padding-bottom: 32px !important;
+  }
+  .elementor-section.elementor-section-boxed > .elementor-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    box-sizing: border-box !important;
+  }
+  .elementor-container.elementor-column-gap-thegem {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto 24px !important;
+    padding: 16px 12px !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 16px rgba(11,31,58,.06) !important;
+    box-sizing: border-box !important;
+  }
+  .elementor-container.elementor-column-gap-thegem .elementor-row {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    height: auto !important;
+    gap: 20px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .elementor-container.elementor-column-gap-thegem .elementor-column,
+  .elementor-container.elementor-column-gap-thegem .elementor-col-50,
+  .elementor-container.elementor-column-gap-thegem .elementor-col-100 {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .styled-image-wrapper {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+  .gem-image.gem-wrapbox {
+    width: 100% !important;
+    max-width: 320px !important;
+    margin: 0 auto !important;
+    border-radius: 14px !important;
+  }
+  .gem-wrapbox-inner {
+    aspect-ratio: 1/1 !important;
+    width: 100% !important;
+    max-height: 320px !important;
+  }
+  .gem-wrapbox-element {
+    padding: 14px !important;
+  }
+  .gem-wrapbox-inner .fa-camera {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 11px !important;
+    bottom: 10px !important;
+    right: 10px !important;
+  }
+  .elementor-widget-heading .elementor-heading-title {
+    font-size: clamp(20px, 5.2vw, 24px) !important;
+    line-height: 1.25 !important;
+    margin: 0 0 16px !important;
+    padding-bottom: 12px !important;
+    word-break: break-word !important;
+  }
+  .elementor-widget-heading .elementor-heading-title::after {
+    width: 44px !important;
+    height: 3px !important;
+  }
+  .elementor-widget-text-editor .elementor-text-editor,
+  .elementor-widget-html .elementor-widget-container {
+    padding: 14px 12px !important;
+    border-radius: 14px !important;
+    margin-top: 12px !important;
+    box-sizing: border-box !important;
+  }
+  .elementor-widget-text-editor .elementor-text-editor h4,
+  .elementor-widget-text-editor .elementor-text-editor h5 {
+    font-size: 12px !important;
+    margin: 0 0 10px !important;
+  }
+  .elementor-widget-text-editor .elementor-text-editor p strong {
+    font-size: 11px !important;
+    margin: 12px 0 6px !important;
+  }
+  .elementor-widget-text-editor .elementor-text-editor ul {
+    gap: 8px !important;
+  }
+  .elementor-widget-text-editor .elementor-text-editor ul li {
+    font-size: 12.8px !important;
+    line-height: 1.5 !important;
+    padding-left: 22px !important;
+  }
+  .elementor-widget-text-editor .elementor-text-editor ul li::before {
+    top: 3px !important;
+    width: 14px !important;
+    height: 14px !important;
+    font-size: 8px !important;
+  }
+  .gem-button-container {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 10px !important;
+    margin-top: 14px !important;
+  }
+  .gem-button-container .gem-button,
+  .gem-button-container .pd-quote-btn {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 13px 18px !important;
+    font-size: 13.5px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+  }
+  .gem-button-container .gem-button .gem-inner-wrapper-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+  }
+}
+
+/* SMALL PHONES & FOOTER 1-COLUMN STACK (< 560px) */
+@media (max-width: 560px) {
+  .elementor-section.elementor-section-boxed > .elementor-container {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  .elementor-container.elementor-column-gap-thegem {
+    padding: 14px 10px !important;
+    margin: 0 auto 20px !important;
+    border-radius: 14px !important;
+  }
+  .gem-image.gem-wrapbox {
+    max-width: 290px !important;
+  }
+  .gem-wrapbox-element {
+    padding: 10px !important;
+  }
+  .elementor-widget-text-editor .elementor-text-editor,
+  .elementor-widget-html .elementor-widget-container {
+    padding: 12px 10px !important;
+    border-radius: 12px !important;
+  }
+  .elementor-container table td,
+  .entry-content table td {
+    padding: 8px 3px !important;
+    font-size: 12.2px !important;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+  }
+  .footer-bottom {
+    flex-direction: column !important;
+    gap: 8px !important;
+    text-align: center !important;
+  }
+}
+</style>
 </head>
 
 

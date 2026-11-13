@@ -566,6 +566,128 @@ footer ul a:hover::before{opacity:1;left:0;}
 @media (max-width:640px){
   section{padding:56px 0;}
 }
+
+
+/* ============ ABOUT PAGE MOBILE RESPONSIVE ENHANCEMENTS ============ */
+@media (max-width: 768px) {
+  .page-hero {
+    padding: 120px 16px 32px !important;
+    margin-top: -104px !important;
+  }
+  .page-hero h1 {
+    font-size: clamp(26px, 7vw, 40px) !important;
+    line-height: 1.25 !important;
+  }
+  .page-hero p.lead {
+    font-size: 14.5px !important;
+    line-height: 1.6 !important;
+    margin-top: 10px !important;
+    padding: 0 4px !important;
+  }
+  .about-split {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+  .about-visual {
+    margin-bottom: 20px !important;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .about-badge {
+    left: 8px !important;
+    bottom: -12px !important;
+    padding: 10px 14px !important;
+    border-radius: 12px !important;
+  }
+  .about-badge b {
+    font-size: 20px !important;
+  }
+  .about-badge span {
+    font-size: 11px !important;
+  }
+  .about-copy h2 {
+    font-size: 22px !important;
+    line-height: 1.3 !important;
+  }
+  .about-copy p {
+    font-size: 14.5px !important;
+    line-height: 1.65 !important;
+    margin-top: 12px !important;
+  }
+  .why-bento {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+  .why-bento-visual {
+    grid-column: span 2 !important;
+    aspect-ratio: 16/9 !important;
+    border-radius: 14px !important;
+  }
+  .why-bento-visual-txt b {
+    font-size: 22px !important;
+  }
+  .why-bento-visual-txt span {
+    font-size: 12px !important;
+  }
+  .why-item {
+    padding: 14px 12px !important;
+    border-radius: 14px !important;
+  }
+  .why-item h3 {
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+  }
+  .why-item p {
+    font-size: 11.5px !important;
+    line-height: 1.4 !important;
+  }
+  .about-gallery {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  .gallery-frame {
+    aspect-ratio: 16/10 !important;
+    border-radius: 14px !important;
+  }
+  .client-logo {
+    height: 64px !important;
+    width: 140px !important;
+    padding: 6px 12px !important;
+    border-radius: 10px !important;
+  }
+  .marquee-track {
+    gap: 12px !important;
+  }
+  .footer-bottom {
+    flex-direction: column !important;
+    text-align: center !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+}
+@media (max-width: 420px) {
+  .why-bento {
+    grid-template-columns: 1fr !important;
+  }
+  .why-bento-visual {
+    grid-column: span 1 !important;
+  }
+}
+@media (max-width: 560px) {
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+    text-align: left !important;
+  }
+  .footer-bottom {
+    flex-direction: column !important;
+    text-align: center !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+}
+
 </style>
 <script id="pd-nav-state-reset">(function(){function mwResetNavState(){document.querySelectorAll('.nav-links > li.mega-open').forEach(function(li){li.classList.remove('mega-open');});document.body.style.overflow='';var d=document.getElementById('mobileDrawer'),s=document.getElementById('mobileScrim'),h=document.getElementById('hamburgerBtn');if(d){d.classList.remove('open');d.setAttribute('aria-hidden','true');}if(s){s.classList.remove('open');}if(h){h.setAttribute('aria-expanded','false');}}window.addEventListener('pageshow', mwResetNavState);document.addEventListener('DOMContentLoaded', mwResetNavState);})();</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.medi-waves.com/"}, {"@type": "ListItem", "position": 2, "name": "About Us"}]}</script>
 <style id="mw-responsive-fix">

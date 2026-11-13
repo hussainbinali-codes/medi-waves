@@ -1331,7 +1331,159 @@
       border-radius: 8px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     }
+    /* ============ CERTIFICATES MOBILE RESPONSIVE ENHANCEMENTS ============ */
+    @media (max-width: 768px) {
+      .cert-hero {
+        padding: 44px 16px 28px !important;
+      }
+      .cert-hero h1 {
+        font-size: clamp(24px, 6vw, 34px) !important;
+        line-height: 1.25 !important;
+        margin-bottom: 12px !important;
+      }
+      .cert-hero p {
+        font-size: 14.5px !important;
+        line-height: 1.6 !important;
+        margin-bottom: 16px !important;
+      }
+      .cert-breadcrumbs {
+        font-size: 12.5px !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+      }
+      .cert-stats-strip {
+        margin: -16px auto 36px !important;
+        padding: 0 16px !important;
+      }
+      .cert-stats-card {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+        padding: 16px 12px !important;
+        border-radius: 16px !important;
+      }
+      .cert-stat-item {
+        border-right: none !important;
+        border-bottom: none !important;
+        padding: 10px 8px !important;
+        background: #f8fafc;
+        border-radius: 12px;
+      }
+      .cert-stat-num {
+        font-size: 20px !important;
+      }
+      .cert-stat-label {
+        font-size: 11.5px !important;
+        line-height: 1.35 !important;
+      }
+      .cert-section {
+        margin: 0 auto 50px !important;
+        padding: 0 16px !important;
+      }
+      .cert-row,
+      .cert-row.image-right {
+        flex-direction: column !important;
+        gap: 20px !important;
+        padding: 20px 16px !important;
+        margin-bottom: 28px !important;
+        border-radius: 18px !important;
+      }
+      .cert-visual-col,
+      .cert-content-col {
+        width: 100% !important;
+        flex: none !important;
+      }
+      .cert-visual-frame {
+        max-width: 420px;
+        margin: 0 auto;
+        border-radius: 14px !important;
+      }
+      .cert-visual-overlay {
+        opacity: 0.92 !important;
+        background: rgba(11, 31, 58, 0.68) !important;
+        font-size: 12px !important;
+        padding: 7px 14px !important;
+        height: auto !important;
+        top: auto !important;
+        bottom: 10px !important;
+        left: 10px !important;
+        right: 10px !important;
+        border-radius: 10px !important;
+      }
+      .cert-content-col h2 {
+        font-size: 20px !important;
+        line-height: 1.3 !important;
+        margin: 0 0 10px !important;
+      }
+      .cert-content-col p.cert-desc {
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+        margin: 0 0 16px !important;
+      }
+      .cert-specs {
+        margin: 0 0 20px !important;
+        gap: 8px !important;
+      }
+      .cert-specs li {
+        font-size: 13px !important;
+        gap: 8px !important;
+      }
+      .cert-specs li svg {
+        width: 16px !important;
+        height: 16px !important;
+        margin-top: 2px !important;
+      }
+      .cert-btn-group {
+        width: 100% !important;
+      }
+      .cert-pill-btn {
+        width: 100% !important;
+        justify-content: center !important;
+        padding: 13px 20px !important;
+        font-size: 14px !important;
+      }
+      /* Modal Mobile */
+      .cert-modal-backdrop {
+        padding: 12px !important;
+      }
+      .cert-modal-dialog {
+        border-radius: 16px !important;
+        max-height: 94vh !important;
+      }
+      .cert-modal-header {
+        padding: 12px 14px !important;
+      }
+      .cert-modal-title {
+        font-size: 13.5px !important;
+        line-height: 1.35 !important;
+        padding-right: 6px !important;
+      }
+      .cert-modal-close {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 22px !important;
+        flex-shrink: 0 !important;
+      }
+      .cert-modal-body {
+        padding: 12px 8px !important;
+      }
+      .cert-modal-body img {
+        max-height: 72vh !important;
+      }
+      /* Footer */
+      .footer-bottom {
+        flex-direction: column !important;
+        text-align: center !important;
+        align-items: center !important;
+        gap: 12px !important;
+      }
+    }
   </style>
+<style id="mw-responsive-fix">
+img,svg,video,iframe,embed,object{max-width:100%;height:auto;}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-collapse:collapse;}
+table th,table td{padding:8px 12px;border:1px solid rgba(0,0,0,.12);text-align:left;}
+@media (max-width:600px){table th,table td{padding:6px 8px;font-size:13.5px;}}
+</style>
 </head>
 
 <body>
