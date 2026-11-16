@@ -817,3 +817,21 @@ body .elementor-container .elementor-row {
 .elementor-col-33 .styled-image-wrapper {
   position: static !important;
 }
+
+/* Global Typography Fallback */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+h1, h2, h3, h4, h5, h6, .elementor-heading-title {
+  font-family: 'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+.elementor-widget-text-editor,
+.elementor-widget-text-editor .elementor-text-editor,
+.elementor-widget-text-editor .elementor-text-editor p,
+.elementor-widget-text-editor .elementor-text-editor ol,
+.elementor-widget-text-editor .elementor-text-editor ul,
+.elementor-widget-text-editor .elementor-text-editor li,
+.elementor-widget-text-editor .elementor-text-editor span,
+.elementor-widget-text-editor .elementor-text-editor strong {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
