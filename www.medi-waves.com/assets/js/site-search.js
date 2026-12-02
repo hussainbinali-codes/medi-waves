@@ -13,9 +13,16 @@
     });
   }
 
+  function tokenize(query) {
+    return String(query || "")
+      .toLowerCase()
+      .split(/[\s\-/,|&]+/)
+      .filter(Boolean);
+  }
+
   function highlight(text, query) {
     if (!query) return escapeHtml(text);
-    var tokens = query.toLowerCase().split(/[\s-]+/).filter(Boolean);
+    var tokens = tokenize(query);
     if (!tokens.length) return escapeHtml(text);
     var lower = text.toLowerCase();
     // Collect non-overlapping match ranges for every token, then render once.
@@ -119,31 +126,65 @@
       container.innerHTML = '<div class="mw-search-hint">Start typing to search the full product catalogue…</div>';
       return;
     }
-    var q = query.toLowerCase().trim();
-    // Tokenize on whitespace/hyphens so word order and punctuation (e.g. "ecg 601"
-    // vs "ecg-601") don't prevent a match — every token must appear somewhere in
-    // the title for it to count as a hit.
-    var tokens = q.split(/[\s-]+/).filter(Boolean);
+    var q = query.toLowerCase().trim().replace(/\s+/g, " ");
+    // Tokenize on whitespace/punctuation so word order and separators (e.g. "ecg 601",
+    // "Devices & Monitors", "sp-o2") match reliably across title, keywords, and URL.
+    var tokens = tokenize(q);
     if (!tokens.length) tokens = [q];
 
     var matches = index
       .map(function (item) {
-        var title = item.title.toLowerCase();
-        var firstIdx = -1;
+        var title = (item.title || "").toLowerCase();
+        var keywords = (item.keywords || "").toLowerCase();
+        var urlText = (item.url || "").toLowerCase().replace(/[\/\-_]+/g, " ");
+        var haystack = title + " " + keywords + " " + urlText;
+
+        var firstCombinedIdx = -1;
+        var allInTitle = true;
+        var firstTitleIdx = -1;
+
         for (var i = 0; i < tokens.length; i++) {
-          var idx = title.indexOf(tokens[i]);
-          if (idx === -1) return null;
-          if (firstIdx === -1 || idx < firstIdx) firstIdx = idx;
+          var tok = tokens[i];
+          var hIdx = haystack.indexOf(tok);
+          if (hIdx === -1) return null;
+          if (firstCombinedIdx === -1 || hIdx < firstCombinedIdx) firstCombinedIdx = hIdx;
+
+          var tIdx = title.indexOf(tok);
+          if (tIdx === -1) {
+            allInTitle = false;
+          } else if (firstTitleIdx === -1 || tIdx < firstTitleIdx) {
+            firstTitleIdx = tIdx;
+          }
         }
-        // Whole-phrase match (tokens appear in order, contiguous-ish) ranks highest.
-        var phraseIdx = title.indexOf(q);
-        return { item: item, rank: phraseIdx !== -1 ? phraseIdx : 1000 + firstIdx };
+
+        // Rank: exact phrase in title > all tokens in title > exact phrase in keywords > combined match.
+        var phraseInTitle = title.indexOf(q);
+        var rank;
+        if (phraseInTitle !== -1) {
+          rank = phraseInTitle;
+        } else if (allInTitle) {
+          rank = 1000 + firstTitleIdx;
+        } else {
+          var phraseInKw = keywords.indexOf(q);
+          rank = phraseInKw !== -1 ? 2000 + phraseInKw : 3000 + firstCombinedIdx;
+        }
+        return { item: item, rank: rank };
       })
       .filter(Boolean);
 
-    // Prioritize whole-phrase matches, then earliest token match.
+    // Prioritize highest-ranked matches, then deduplicate by canonical product URL.
     matches.sort(function (a, b) { return a.rank - b.rank; });
-    matches = matches.slice(0, 12).map(function (m) { return m.item; });
+    var seenUrls = {};
+    var deduped = [];
+    for (var i = 0; i < matches.length; i++) {
+      var u = matches[i].item.url;
+      if (!seenUrls[u]) {
+        seenUrls[u] = true;
+        deduped.push(matches[i].item);
+        if (deduped.length >= 12) break;
+      }
+    }
+    matches = deduped;
 
     if (!matches.length) {
       container.innerHTML = '<div class="mw-search-hint">No products found for &ldquo;' + escapeHtml(query) + '&rdquo;.</div>';
