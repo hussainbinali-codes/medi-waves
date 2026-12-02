@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.medi-waves.com/</loc>
-    <lastmod>2026-08-25</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -35,12 +35,6 @@
     <lastmod>2026-08-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.medi-waves.com/blood-pressure-monitor/</loc>
-    <lastmod>2026-10-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.medi-waves.com/bath-bed/</loc>
@@ -127,6 +121,30 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.medi-waves.com/bilirubinometer/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.medi-waves.com/blood-infusion-warmer/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.medi-waves.com/blood-pressure-monitor/</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.medi-waves.com/certificates/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.medi-waves.com/child-growth-monitoring/</loc>
     <lastmod>2026-08-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -149,6 +167,12 @@
     <lastmod>2026-08-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.medi-waves.com/defibrillator/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.medi-waves.com/deluxe-handy-models/</loc>
@@ -181,8 +205,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.medi-waves.com/ecg-1201/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.medi-waves.com/ecg-601/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.medi-waves.com/electric-vacuum-extractor-portable/</loc>
-    <lastmod>2026-08-25</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -385,20 +421,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.medi-waves.com/infant-care/</loc>
-    <lastmod>2026-08-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.medi-waves.com/infant-care/fetal-monitor-bt-300/</loc>
-    <lastmod>2026-08-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.medi-waves.com/infant-care/fetal-monitor-bt-350/</loc>
-    <lastmod>2026-08-25</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -410,9 +434,15 @@
   </url>
   <url>
     <loc>https://www.medi-waves.com/infant-care/infant-resuscitator-p-023/</loc>
-    <lastmod>2026-08-25</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.medi-waves.com/infant-care/infant-warmer/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.medi-waves.com/infant-care/led-phototherapy-unit-p-003/</loc>
@@ -542,9 +572,15 @@
   </url>
   <url>
     <loc>https://www.medi-waves.com/mobile-electric-suction/</loc>
-    <lastmod>2026-08-25</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.medi-waves.com/monitoring-equipments/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.medi-waves.com/ms-31-syringe-pump-and-mx-infusion-workstation/</loc>
@@ -593,6 +629,12 @@
     <lastmod>2026-08-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.medi-waves.com/patient-monitor-pm-5000/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.medi-waves.com/patient-transfer-trolley/</loc>
@@ -679,6 +721,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.medi-waves.com/pulse-oximeter/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.medi-waves.com/respiratory-care-equipments/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.medi-waves.com/respiretory/</loc>
     <lastmod>2026-08-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -686,13 +740,7 @@
   </url>
   <url>
     <loc>https://www.medi-waves.com/slow-suction-apparatus/</loc>
-    <lastmod>2026-08-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.medi-waves.com/soft-touch-doppler/</loc>
-    <lastmod>2026-08-25</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
