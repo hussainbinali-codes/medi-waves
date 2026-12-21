@@ -4,6 +4,20 @@ Disallow: /wp-admin/
 Disallow: /wp-json/
 Disallow: /feed/
 Disallow: /comments/
+Disallow: /api/
+Disallow: /scripts/
 Allow: /wp-admin/admin-ajax.php
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
 
 Sitemap: https://www.medi-waves.com/sitemap.xml
