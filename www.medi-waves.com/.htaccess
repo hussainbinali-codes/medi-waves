@@ -22,6 +22,72 @@
   RewriteRule ^api/contact/?$ api/contact.php [L,QSA]
   RewriteRule ^api/newsletter/?$ api/newsletter.php [L,QSA]
   RewriteRule ^api/subscribe/?$ api/newsletter.php [L,QSA]
+
+  # 301-redirect legacy duplicate mirror folders (and optional /index.html) to canonical URLs
+  RewriteRule ^baby-care-eqiupments/oxygen-hoods(?:/(?:index\.html)?)?$ https://www.medi-waves.com/oxygen-hoods/? [L,R=301]
+  RewriteRule ^baby-care-eqiupments/slow-suction-apparatus(?:/(?:index\.html)?)?$ https://www.medi-waves.com/slow-suction-apparatus/? [L,R=301]
+  RewriteRule ^baby-care-eqiupments/electric-vacuum-extractor-portable(?:/(?:index\.html)?)?$ https://www.medi-waves.com/electric-vacuum-extractor-portable/? [L,R=301]
+  RewriteRule ^baby-care-eqiupments/digital-baby-weighing-scale-p-016(?:/(?:index\.html)?)?$ https://www.medi-waves.com/digital-baby-weighing-scale-p-016/? [L,R=301]
+  RewriteRule ^baby-care-eqiupments/digital-fetal-doppler(?:/(?:index\.html)?)?$ https://www.medi-waves.com/digital-fetal-doppler/? [L,R=301]
+  RewriteRule ^baby-care-eqiupments/digital-vacuum-regulator(?:/(?:index\.html)?)?$ https://www.medi-waves.com/digital-vacuum-regulator/? [L,R=301]
+  RewriteRule ^baby-care-eqiupments/infantometer(?:/(?:index\.html)?)?$ https://www.medi-waves.com/infantometer/? [L,R=301]
+  RewriteRule ^homepage/our-clinic(?:/(?:index\.html)?)?$ https://www.medi-waves.com/about/? [L,R=301]
+  RewriteRule ^medi-waves/electro-surgical-unit(?:/(?:index\.html)?)?$ https://www.medi-waves.com/electro-surgical-unit/? [L,R=301]
+  RewriteRule ^surgical-tables/wheel-chair(?:/(?:index\.html)?)?$ https://www.medi-waves.com/examination-table/wheel-chair/? [L,R=301]
+  RewriteRule ^electrosurgical-unit-zeus-vision(?:/(?:index\.html)?)?$ https://www.medi-waves.com/electro-surgical-unit/electrosurgical-unit-zeus-vision/? [L,R=301]
+  RewriteRule ^child-health-monitoring-system(?:/(?:index\.html)?)?$ https://www.medi-waves.com/child-growth-monitoring/child-health-monitoring-system/? [L,R=301]
+
+  # 301-redirect 26 legacy 404 URLs to verified matching product / category pages
+  RewriteRule ^ward-equipments/bed-side-screen-3-panel-hwe-11/?$ https://www.medi-waves.com/ward-equipments/bed-side-screen/? [L,R=301]
+  RewriteRule ^ward-equipments/basin-stand/basin-stand-double-bowl-hwe-16/?$ https://www.medi-waves.com/ward-equipments/basin-stand/? [L,R=301]
+  RewriteRule ^examination-table/instrument-cabinet/instrument-cabinet-hwe-40/?$ https://www.medi-waves.com/examination-table/instrument-cabinet/? [L,R=301]
+  RewriteRule ^ward-equipments/laundry-and-linen-trolley/laundry-trolley-hwe-19/?$ https://www.medi-waves.com/ward-equipments/laundry-and-linen-trolley/? [L,R=301]
+  RewriteRule ^ward-equipments/over-bed-table-pneumatic-hwe-13/?$ https://www.medi-waves.com/ward-equipments/over-bed-table/? [L,R=301]
+  RewriteRule ^ward-equipments/over-bed-table-hwe-14/?$ https://www.medi-waves.com/ward-equipments/over-bed-table/? [L,R=301]
+  RewriteRule ^ward-equipments/linen-trolley-hwe-21/?$ https://www.medi-waves.com/ward-equipments/laundry-and-linen-trolley/? [L,R=301]
+  RewriteRule ^examination-table/wheel-chair/wheel-chair-foldable-hwe-42/?$ https://www.medi-waves.com/examination-table/wheel-chair/? [L,R=301]
+  RewriteRule ^ward-equipments/bed-side-locker-hwe-08/?$ https://www.medi-waves.com/ward-equipments/bed-side-locker/? [L,R=301]
+  RewriteRule ^ward-equipments/instrument-trolley/instrument-trolley-two-shelves-hwe-31/?$ https://www.medi-waves.com/ward-equipments/instrument-trolley/? [L,R=301]
+  RewriteRule ^ward-equipments/waiting-area-chair-hwe-36/?$ https://www.medi-waves.com/ward-equipments/waiting-area-chair/? [L,R=301]
+  RewriteRule ^fd-200-series-fetal-doppler/?$ https://www.medi-waves.com/digital-fetal-doppler/? [L,R=301]
+  RewriteRule ^baby-care-eqiupments/soft-touch-doppler/?$ https://www.medi-waves.com/digital-fetal-doppler/? [L,R=301]
+  RewriteRule ^baby-care-eqiupments/manual-vacuum-xtractor/?$ https://www.medi-waves.com/manual-vacuum-xtractor/? [L,R=301]
+  RewriteRule ^baby-care-eqiupments/digital-baby-weighing-scale-with-dual-digital-display/digital-baby-weighing-scale/?$ https://www.medi-waves.com/digital-baby-weighing-scale-with-dual-digital-display/? [L,R=301]
+  RewriteRule ^infant-care/infant-warmer-p-001a/?$ https://www.medi-waves.com/infant-care/radiant-warmer-p-001a/? [L,R=301]
+  RewriteRule ^diathermy-touch-ix-400x/?$ https://www.medi-waves.com/electro-surgical-unit/? [L,R=301]
+  RewriteRule ^diathermy-vessel-sealer/?$ https://www.medi-waves.com/electro-surgical-unit/? [L,R=301]
+  RewriteRule ^diathermy-trigger-gx/?$ https://www.medi-waves.com/electro-surgical-unit/? [L,R=301]
+  RewriteRule ^gx-400/?$ https://www.medi-waves.com/electro-surgical-unit/? [L,R=301]
+  RewriteRule ^diathermy-touch-fx-400x/?$ https://www.medi-waves.com/electro-surgical-unit/? [L,R=301]
+  RewriteRule ^about-us(?:/our-professionals)?/?$ https://www.medi-waves.com/about/? [L,R=301]
+  RewriteRule ^quality/?$ https://www.medi-waves.com/certificates/? [L,R=301]
+  RewriteRule ^baby-care/?$ https://www.medi-waves.com/baby-care-eqiupments/? [L,R=301]
+  RewriteRule ^blood-pressure-monitor\.html$ https://www.medi-waves.com/blood-pressure-monitor/? [L,R=301]
+  RewriteRule ^product-range/baby-crib-adjustable-height-phb-04(?:/feed)?/?$ https://www.medi-waves.com/pediatric-bed/baby-crib-adjustable-height-phb-04/? [L,R=301]
+  RewriteRule ^soft-touch-doppler(?:/(?:index\.html)?)?$ https://www.medi-waves.com/digital-fetal-doppler/? [L,R=301]
+  RewriteRule ^infant-care/fetal-monitor-bt-350(?:/(?:index\.html)?)?$ https://www.medi-waves.com/baby-care-eqiupments/? [L,R=301]
+  RewriteRule ^infant-care(?:/(?:index\.html)?)?$ https://www.medi-waves.com/baby-care-eqiupments/? [L,R=301]
+
+  # 301-redirect /index.html and /path/index.html -> clean / and /path/ (loop-safe via THE_REQUEST; keep ?p= shortlinks out)
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteCond %{QUERY_STRING} (^|&)(v=[a-z0-9]+|utm_source=rss)(&|$) [NC]
+  RewriteRule ^index\.html$ https://www.medi-waves.com/? [L,R=301]
+
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteCond %{QUERY_STRING} !(^|&)p= [NC]
+  RewriteRule ^index\.html$ https://www.medi-waves.com/ [L,R=301]
+
+  RewriteCond %{THE_REQUEST} \s/+(.+)/index\.html[\s?] [NC]
+  RewriteCond %{QUERY_STRING} (^|&)(v=[a-z0-9]+|utm_source=rss)(&|$) [NC]
+  RewriteRule ^(.+)/index\.html$ https://www.medi-waves.com/$1/? [L,R=301]
+
+  RewriteCond %{THE_REQUEST} \s/+(.+)/index\.html[\s?] [NC]
+  RewriteRule ^(.+)/index\.html$ https://www.medi-waves.com/$1/ [L,R=301]
+
+  # 301-strip legacy WooCommerce ?v=<token> and RSS feed ?utm_source=rss query strings on page URLs
+  RewriteCond %{REQUEST_URI} !\.(css|js|jpg|jpeg|png|gif|webp|svg|ico|pdf|woff2?|json|xml|txt|php)$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)(v=[a-z0-9]+|utm_source=rss)(&|$) [NC]
+  RewriteRule ^(.*)$ https://www.medi-waves.com/$1? [L,R=301]
 </IfModule>
 
 # Custom 404 page
