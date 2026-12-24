@@ -8,7 +8,7 @@
  */
 (function () {
   var CATEGORIES = [
-    { name: "Infant Care & Delivery Room", href: "/baby-care-eqiupments/" },
+    { name: "Infant Care & Delivery Room", href: "/infant-care-delivery-room/" },
     { name: "Monitoring Equipments", href: "/monitoring-equipments/" },
     { name: "Infusion Pumps", href: "/infusion-pumps/" },
     { name: "Respiratory Care Equipments", href: "/respiratory-care-equipments/" },
