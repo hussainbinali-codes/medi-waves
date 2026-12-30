@@ -8,16 +8,7 @@
 # forward over HTTP again, and so on.
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteCond %{HTTPS} !=on
-  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-  RewriteCond %{HTTP_HOST} ^(www\.)?medi-waves\.com$ [NC]
-  RewriteRule ^ https://www.medi-waves.com%{REQUEST_URI} [L,R=301]
-
-  RewriteCond %{HTTP_HOST} !^www\.medi-waves\.com$ [NC]
-  RewriteCond %{HTTP_HOST} ^(www\.)?medi-waves\.com$ [NC]
-  RewriteRule ^ https://www.medi-waves.com%{REQUEST_URI} [L,R=301]
-
-  # 301-redirect misspelled & duplicate category/product slugs to canonical URLs
+  # 301-redirect misspelled & duplicate category/product slugs FIRST (already targets https://www.medi-waves.com/ so http:// or non-www redirects in 1 hop)
   RewriteRule ^baby-care-eqiupments(?:/(?:index\.html)?)?$ https://www.medi-waves.com/infant-care-delivery-room/? [L,R=301]
   RewriteRule ^respiretory(?:/(?:index\.html)?)?$ https://www.medi-waves.com/respiratory-care/? [L,R=301]
   RewriteRule ^examination-table(?:/(?:index\.html)?)?$ https://www.medi-waves.com/examination-couches-and-tables/? [L,R=301]
@@ -59,6 +50,16 @@
   RewriteRule ^electrosurgical-unit-zeus-prime(?:/(?:index\.html)?)?$ https://www.medi-waves.com/electro-surgical-unit/electrosurgical-unit-zeus-prime/? [L,R=301]
   RewriteRule ^electrosurgical-unit-zeus-400(?:/(?:index\.html)?)?$ https://www.medi-waves.com/electro-surgical-unit/electrosurgical-unit-zeus-400/? [L,R=301]
   RewriteRule ^mercury-free-sphygmomanometer(?:/(?:index\.html)?)?$ https://www.medi-waves.com/blood-pressure-monitor/mercury-free-sphygmomanometer/? [L,R=301]
+
+  # Enforce single-hop HTTPS + www canonicalization for all other requests
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP_HOST} ^(www\.)?medi-waves\.com$ [NC]
+  RewriteRule ^ https://www.medi-waves.com%{REQUEST_URI} [L,R=301]
+
+  RewriteCond %{HTTP_HOST} !^www\.medi-waves\.com$ [NC]
+  RewriteCond %{HTTP_HOST} ^(www\.)?medi-waves\.com$ [NC]
+  RewriteRule ^ https://www.medi-waves.com%{REQUEST_URI} [L,R=301]
 
   # Route /api/* requests directly to backend handlers in public_html
   RewriteRule ^api/quote/?$ api/quote.php [L,QSA]
