@@ -370,22 +370,118 @@ section{padding:var(--space-7) 0;position:relative;}
 .about-copy .eyebrow{margin-bottom:14px;}
 @media (max-width:900px){.about-split{grid-template-columns:1fr;}.about-visual{margin-bottom:40px;}.about-badge{left:10px;bottom:-14px;}}
 
-.value-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-3);}
-.value-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:32px;
-  transition:all .35s var(--ease);position:relative;overflow:hidden;}
-.value-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;
-  background:var(--grad-brand-2);background-size:200% auto;
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s var(--ease);pointer-events:none;}
-.value-card:hover{box-shadow:0 30px 60px -16px rgba(11,31,58,.22);transform:translateY(-8px);}
-.value-card:hover::before{opacity:1;}
-.value-ic{width:50px;height:50px;border-radius:14px;background:var(--gray-100);color:var(--blue);
-  display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px;transition:all .35s var(--ease);}
-.value-card:hover .value-ic{background:var(--grad-brand);color:#fff;transform:rotate(-6deg) scale(1.08);}
-.value-card h3{font-size:19px;margin-bottom:10px;}
-.value-card p{font-size:14.5px;}
-@media (max-width:760px){.value-grid{grid-template-columns:1fr;}}
+/* ============ WHY BENTO ============ */
+.why-bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(128px, auto);
+  gap: 12px;
+}
+.why-bento-visual {
+  grid-column: span 2;
+  grid-row: span 2;
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--navy), #123A63);
+  box-shadow: 0 20px 44px -16px rgba(11, 31, 58, .35);
+}
+.why-bento-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .4;
+  filter: saturate(0) brightness(1.15);
+}
+.why-bento-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(200deg, rgba(21, 94, 239, .3), transparent 60%), linear-gradient(0deg, rgba(11, 31, 58, .75), transparent 50%);
+}
+.why-bento-visual-txt {
+  position: absolute;
+  left: 20px;
+  bottom: 18px;
+  right: 20px;
+  z-index: 2;
+  color: #fff;
+}
+.why-bento-visual-txt b {
+  font-family: 'Plus Jakarta Sans';
+  font-size: 30px;
+  display: block;
+  background: linear-gradient(120deg, #fff, var(--teal));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transform: translateZ(0);
+  isolation: isolate;
+}
+.why-bento-visual-txt span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, .72);
+  font-weight: 600;
+}
+.why-item {
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(11, 31, 58, .04);
+}
+.why-item-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.why-item-ic {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--gray-100);
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  font-size: 14px;
+}
+.why-item h3 {
+  font-size: 13.5px;
+  line-height: 1.25;
+}
+.why-item p {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--gray-500);
+  margin-top: 4px;
+  opacity: 1;
+}
+@media (max-width:980px) {
+  .why-bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .why-bento-visual {
+    grid-column: span 2;
+    grid-row: span 1;
+    aspect-ratio: 16/8;
+  }
+}
+@media (max-width:560px) {
+  .why-bento {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: auto;
+  }
+}
 
 .about-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3);}
 .gallery-frame{border-radius:var(--radius-md);overflow:hidden;aspect-ratio:4/3;background:var(--gray-100);
@@ -470,6 +566,128 @@ footer ul a:hover::before{opacity:1;left:0;}
 @media (max-width:640px){
   section{padding:56px 0;}
 }
+
+
+/* ============ ABOUT PAGE MOBILE RESPONSIVE ENHANCEMENTS ============ */
+@media (max-width: 768px) {
+  .page-hero {
+    padding: 120px 16px 32px !important;
+    margin-top: -104px !important;
+  }
+  .page-hero h1 {
+    font-size: clamp(26px, 7vw, 40px) !important;
+    line-height: 1.25 !important;
+  }
+  .page-hero p.lead {
+    font-size: 14.5px !important;
+    line-height: 1.6 !important;
+    margin-top: 10px !important;
+    padding: 0 4px !important;
+  }
+  .about-split {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+  .about-visual {
+    margin-bottom: 20px !important;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .about-badge {
+    left: 8px !important;
+    bottom: -12px !important;
+    padding: 10px 14px !important;
+    border-radius: 12px !important;
+  }
+  .about-badge b {
+    font-size: 20px !important;
+  }
+  .about-badge span {
+    font-size: 11px !important;
+  }
+  .about-copy h2 {
+    font-size: 22px !important;
+    line-height: 1.3 !important;
+  }
+  .about-copy p {
+    font-size: 14.5px !important;
+    line-height: 1.65 !important;
+    margin-top: 12px !important;
+  }
+  .why-bento {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+  .why-bento-visual {
+    grid-column: span 2 !important;
+    aspect-ratio: 16/9 !important;
+    border-radius: 14px !important;
+  }
+  .why-bento-visual-txt b {
+    font-size: 22px !important;
+  }
+  .why-bento-visual-txt span {
+    font-size: 12px !important;
+  }
+  .why-item {
+    padding: 14px 12px !important;
+    border-radius: 14px !important;
+  }
+  .why-item h3 {
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+  }
+  .why-item p {
+    font-size: 11.5px !important;
+    line-height: 1.4 !important;
+  }
+  .about-gallery {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  .gallery-frame {
+    aspect-ratio: 16/10 !important;
+    border-radius: 14px !important;
+  }
+  .client-logo {
+    height: 64px !important;
+    width: 140px !important;
+    padding: 6px 12px !important;
+    border-radius: 10px !important;
+  }
+  .marquee-track {
+    gap: 12px !important;
+  }
+  .footer-bottom {
+    flex-direction: column !important;
+    text-align: center !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+}
+@media (max-width: 420px) {
+  .why-bento {
+    grid-template-columns: 1fr !important;
+  }
+  .why-bento-visual {
+    grid-column: span 1 !important;
+  }
+}
+@media (max-width: 560px) {
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+    text-align: left !important;
+  }
+  .footer-bottom {
+    flex-direction: column !important;
+    text-align: center !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+}
+
 </style>
 <script id="pd-nav-state-reset">(function(){function mwResetNavState(){document.querySelectorAll('.nav-links > li.mega-open').forEach(function(li){li.classList.remove('mega-open');});document.body.style.overflow='';var d=document.getElementById('mobileDrawer'),s=document.getElementById('mobileScrim'),h=document.getElementById('hamburgerBtn');if(d){d.classList.remove('open');d.setAttribute('aria-hidden','true');}if(s){s.classList.remove('open');}if(h){h.setAttribute('aria-expanded','false');}}window.addEventListener('pageshow', mwResetNavState);document.addEventListener('DOMContentLoaded', mwResetNavState);})();</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.medi-waves.com/"}, {"@type": "ListItem", "position": 2, "name": "About Us"}]}</script>
 <style id="mw-responsive-fix">
@@ -478,8 +696,9 @@ table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:to
 table th,table td{padding:8px 12px;border:1px solid rgba(0,0,0,.12);text-align:left;}
 @media (max-width:600px){table th,table td{padding:6px 8px;font-size:13.5px;}}
 </style>
-<link rel="stylesheet" href="/assets/css/products-menu.css">
+<link rel="stylesheet" href="/assets/css/products-menu.css?v=20261113">
 <link rel="stylesheet" href="/assets/css/site-search.css">
+<link rel="stylesheet" href="/assets/css/quote-modal.css">
 </head>
 <body>
 
@@ -503,7 +722,8 @@ table th,table td{padding:8px 12px;border:1px solid rgba(0,0,0,.12);text-align:l
         <a href="/child-growth-monitoring/">Child Monitoring <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg><span class="underline"></span></a>
         <div class="mega-simple"><a href="/child-growth-monitoring/">View Child Growth Monitoring products</a></div>
       </li>
-      <li><a href="/contact/">Contact <span class="underline"></span></a></li>
+      <li><a href="/certificates/">Certificates <span class="underline"></span></a></li>
+        <li><a href="/contact/">Contact <span class="underline"></span></a></li>
     </ul>
     <div class="nav-right">
       <button class="icon-btn" id="navSearchBtn" aria-label="Search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -539,6 +759,7 @@ table th,table td{padding:8px 12px;border:1px solid rgba(0,0,0,.12);text-align:l
       </div>
     </div>
 
+    <a class="mobile-link" href="/certificates/">Certificates</a>
     <a class="mobile-link" href="/contact/">Contact</a>
 
     <div class="mobile-drawer-cta">
@@ -583,24 +804,70 @@ table th,table td{padding:8px 12px;border:1px solid rgba(0,0,0,.12);text-align:l
   </div>
 </section>
 
-<!-- ============ WHY CHOOSE US ============ -->
-<section style="background:linear-gradient(180deg,#fff 0%,#F6FBFF 45%,#fff 100%);">
+<!-- ============ WHY MEDI WAVES ============ -->
+<section id="why" style="background:linear-gradient(180deg,#fff 0%,#F6FBFF 45%,#fff 100%);">
   <div class="container">
     <div class="section-head reveal">
-      <div class="eyebrow">100% Genuine Quality Products</div>
-      <h2>We Provide 100% Genuine Quality Products.</h2>
-      <p>We are devoted to providing a one-stop sales model to customers; we give more importance to customer satisfaction.</p>
+      <div class="eyebrow">Why Medi Waves</div>
+      <h2>Quality You Can Trust, Built to Last</h2>
+      <p>Since 2000, Medi Waves makes high-quality medical equipment in its own factory with strict safety and quality checks.</p>
     </div>
-    <div class="value-grid">
-      <div class="value-card reveal">
-        <div class="value-ic">🎯</div>
-        <h3>We are Professional</h3>
-        <p>Our vision is providing world-class products and service, improving the health-care system worldwide to the top level. Wish you will enjoy our products and service in the near future.</p>
+
+    <div class="why-bento reveal">
+      <div class="why-bento-visual">
+        <img src="/wp-content/uploads/2023/05/Factory1.jpg" width="523" height="259" alt="Manufacturing facility" loading="lazy">
+        <div class="why-bento-visual-txt">
+          <b>25+</b>
+          <span>Years of manufacturing excellence at HSIIDC Kundli, Sonepat</span>
+        </div>
       </div>
-      <div class="value-card reveal">
-        <div class="value-ic">🤝</div>
-        <h3>We are Trusted</h3>
-        <p>Our success has been mainly achieved by following the corporate philosophy of being firmly committed to "Integrity is the base, Customer is the first."</p>
+      <div class="why-item">
+        <div class="why-item-top"><span class="why-item-ic">⚙️</span>
+          <h3>Precision Engineering</h3>
+        </div>
+        <p>In-house tooling ensures every unit meets exact clinical specifications.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-item-top"><span class="why-item-ic">✔️</span>
+          <h3>Quality Assurance</h3>
+        </div>
+        <p>Tested against international and national standards before dispatch.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-item-top"><span class="why-item-ic">🌍</span>
+          <h3>Global Export</h3>
+        </div>
+        <p>Delivering to hospitals, governments &amp; NGOs across 50+ countries.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-item-top"><span class="why-item-ic">🛠️</span>
+          <h3>Custom Manufacturing</h3>
+        </div>
+        <p>Configurations tailored to your facility's clinical requirements.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-item-top"><span class="why-item-ic">🤝</span>
+          <h3>Trusted Relationships</h3>
+        </div>
+        <p>Long-standing partnerships built on consistent, reliable delivery.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-item-top"><span class="why-item-ic">📞</span>
+          <h3>Technical Support</h3>
+        </div>
+        <p>Dedicated support for installation, servicing &amp; spare parts.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-item-top"><span class="why-item-ic">🏭</span>
+          <h3>Own Manufacturing Unit</h3>
+        </div>
+        <p>State-of-the-art facility — full control over production quality.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-item-top"><span class="why-item-ic">💙</span>
+          <h3>Customer First</h3>
+        </div>
+        <p>"Integrity is the base, Customer is the first" — our founding ethos.</p>
       </div>
     </div>
   </div>
@@ -672,7 +939,7 @@ table th,table td{padding:8px 12px;border:1px solid rgba(0,0,0,.12);text-align:l
       <div>
         <h6>Products</h6>
         <ul>
-          <li><a href="/baby-care-eqiupments/">Baby Care Equipments</a></li>
+          <li><a href="/infant-care-delivery-room/">Infant Care & Delivery Room</a></li>
           <li><a href="/hospital-beds/">Hospital Beds</a></li>
           <li><a href="/hospital-tables-trolley/">Tables &amp; Trolleys</a></li>
           <li><a href="/ward-equipments/">Ward Equipment</a></li>
@@ -704,7 +971,6 @@ table th,table td{padding:8px 12px;border:1px solid rgba(0,0,0,.12);text-align:l
           <li>Works: 92, Sec-57, Phase-IV, HSIIDC Kundli, Sonepat, Haryana - 131028</li>
           <li><a href="mailto:info@medi-waves.com">info@medi-waves.com</a></li>
           <li><a href="mailto:sales@medi-waves.com">sales@medi-waves.com</a></li>
-          <li><a href="tel:+911142384227">+91-11-4238-4227</a></li>
         </ul>
         <div class="footer-newsletter">
           <input type="email" placeholder="Your email address">
@@ -731,6 +997,44 @@ table th,table td{padding:8px 12px;border:1px solid rgba(0,0,0,.12);text-align:l
   </a>
   <span class="wa-fab-tooltip">Chat with us on WhatsApp</span>
 </div>
+<!-- ============ SCROLL TO TOP BUTTON (below WhatsApp) ============ -->
+<style>
+.scroll-top-button { display: none !important; }
+.scroll-top-btn{position:fixed;right:26px;bottom:30px;z-index:9998;width:52px;height:52px;border-radius:50%;background:#0B1F3A;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(11,31,58,.26);border:1.5px solid rgba(255,255,255,.18);cursor:pointer;text-decoration:none !important;opacity:0;visibility:hidden;transform:translateY(14px) scale(.92);transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),visibility .3s,background .2s,box-shadow .2s;outline:none}
+.scroll-top-btn.visible{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.scroll-top-btn:hover,.scroll-top-btn:focus-visible{background:#155EEF;color:#fff;transform:translateY(-3px) scale(1.06);box-shadow:0 16px 36px rgba(21,94,239,.42);border-color:rgba(255,255,255,.35)}
+.scroll-top-btn svg{width:22px;height:22px;display:block;transition:transform .2s ease}
+.scroll-top-btn:hover svg{transform:translateY(-2px)}
+.scroll-top-btn .st-tooltip{position:absolute;right:66px;top:50%;transform:translateY(-50%) translateX(6px);background:#fff;color:#0B1F3A;padding:8px 14px;border-radius:10px;box-shadow:0 12px 28px -6px rgba(11,31,58,.24);font-size:13px;font-weight:700;white-space:nowrap;border:1px solid #E4EAF0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s cubic-bezier(.22,1,.36,1),transform .25s cubic-bezier(.22,1,.36,1),visibility .25s;font-family:'Plus Jakarta Sans',Arial,sans-serif}
+.scroll-top-btn:hover .st-tooltip,.scroll-top-btn:focus-visible .st-tooltip{opacity:1;visibility:visible;transform:translateY(-50%) translateX(0)}
+@media (max-width:480px){
+  .wa-fab-wrap{bottom:88px !important;right:16px !important}
+  .scroll-top-btn{right:18px !important;bottom:22px !important;width:48px !important;height:48px !important}
+  .scroll-top-btn .st-tooltip{display:none}
+}
+</style>
+<a class="scroll-top-btn" id="scrollTopBtn" href="#page" aria-label="Scroll to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+  <span class="st-tooltip">Back to top</span>
+</a>
+<script id="scroll-top-js">
+(function(){
+  var btn = document.getElementById('scrollTopBtn');
+  if(!btn) return;
+  btn.addEventListener('click', function(e){
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 250){
+      btn.classList.add('visible');
+    } else {
+      btn.classList.remove('visible');
+    }
+  }, { passive: true });
+})();
+</script>
+
 
 <script>
 // scroll progress bar
@@ -903,8 +1207,8 @@ document.querySelectorAll('.btn').forEach(btn => {
 </script>
 
 <script src="/assets/js/products-menu.js" defer></script>
-<script src="/assets/js/search-index.js?v=1789544711" defer></script>
-<script src="/assets/js/site-search.js?v=1789544711" defer></script>
-<script src="/assets/js/footer-newsletter.js" defer></script>
+<script src="/assets/js/search-index.js" defer></script>
+<script src="/assets/js/site-search.js" defer></script>
+<script src="/assets/js/quote-modal.js" defer></script>
 </body>
 </html>

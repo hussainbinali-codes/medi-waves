@@ -1,19 +1,7 @@
 <?php
-// Contact-form endpoint for shared/PHP hosting.
-// Mirrors api/server.js + api/mailer.js (the Node dev version) but needs
-// no running process — just PHP, which shared hosts provide out of the box.
-
 header('Content-Type: application/json; charset=utf-8');
-
-$allowedOrigins = [
-    'https://www.medi-waves.com',
-    'https://medi-waves.com',
-];
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if (in_array($origin, $allowedOrigins, true)) {
-    header('Access-Control-Allow-Origin: ' . $origin);
-}
-header('Access-Control-Allow-Methods: POST, OPTIONS');
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: POST, GET, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
@@ -21,91 +9,96 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
-function send_json(int $status, array $body): void {
-    http_response_code($status);
-    echo json_encode($body);
+$dataFile = __DIR__ . '/submissions.json';
+$csvFile = __DIR__ . '/submissions.csv';
+
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    $submissions = file_exists($dataFile) ? json_decode(file_get_contents($dataFile), true) : [];
+    if (!is_array($submissions)) $submissions = [];
+    echo json_encode(['ok' => true, 'total' => count($submissions), 'submissions' => $submissions]);
     exit;
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    send_json(404, ['ok' => false, 'error' => 'Not found.']);
+    http_response_code(405);
+    echo json_encode(['ok' => false, 'error' => 'Method not allowed.']);
+    exit;
 }
 
-$raw = file_get_contents('php://input', false, null, 0, 20 * 1024);
-$data = json_decode($raw ?: '{}', true);
-if (!is_array($data)) {
-    send_json(400, ['ok' => false, 'error' => 'Invalid request body.']);
+$raw = file_get_contents('php://input');
+$data = json_decode($raw, true) ?: [];
+
+$name = trim($data['name'] ?? '');
+$email = trim($data['email'] ?? '');
+$website = trim($data['website'] ?? '');
+$message = trim($data['message'] ?? '');
+
+if (empty($name) || empty($email) || empty($message)) {
+    http_response_code(422);
+    echo json_encode(['ok' => false, 'error' => 'Name, email and message are required.']);
+    exit;
 }
 
-$name = trim(substr((string)($data['name'] ?? ''), 0, 200));
-$email = trim(substr((string)($data['email'] ?? ''), 0, 200));
-$website = trim(substr((string)($data['website'] ?? ''), 0, 300));
-$message = trim(substr((string)($data['message'] ?? ''), 0, 4000));
-
-if ($name === '' || $email === '' || $message === '') {
-    send_json(422, ['ok' => false, 'error' => 'Name, email and message are required.']);
-}
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    send_json(422, ['ok' => false, 'error' => 'Please provide a valid email address.']);
+    http_response_code(422);
+    echo json_encode(['ok' => false, 'error' => 'Please provide a valid email address.']);
+    exit;
 }
 
-$configFile = __DIR__ . '/config.php';
-$config = is_file($configFile) ? require $configFile : [];
-$emailUser = $config['EMAIL_USER'] ?? '';
-$emailPass = $config['EMAIL_PASS'] ?? '';
-$receiver = $config['CONTACT_RECEIVER'] ?? $emailUser;
+$id = sprintf('%04x%04x-%04x-%04x-%04x-%04x%04x%04x',
+    mt_rand(0, 0xffff), mt_rand(0, 0xffff),
+    mt_rand(0, 0xffff),
+    mt_rand(0, 0x0fff) | 0x4000,
+    mt_rand(0, 0x3fff) | 0x8000,
+    mt_rand(0, 0xffff), mt_rand(0, 0xffff), mt_rand(0, 0xffff)
+);
 
-$submission = [
-    'id' => bin2hex(random_bytes(16)),
+$record = [
+    'id' => $id,
     'name' => $name,
     'email' => $email,
     'website' => $website,
     'message' => $message,
-    'submittedAt' => gmdate('c'),
-    'ip' => $_SERVER['REMOTE_ADDR'] ?? '',
+    'submittedAt' => gmdate('Y-m-d\TH:i:s\Z'),
+    'ip' => $_SERVER['REMOTE_ADDR'] ?? 'unknown'
 ];
 
-// Persist the submission (best-effort — email sending below is what matters most).
-$dataFile = __DIR__ . '/submissions.json';
-try {
-    $list = [];
-    if (is_file($dataFile)) {
-        $list = json_decode(file_get_contents($dataFile), true) ?: [];
-    }
-    $list[] = $submission;
-    file_put_contents($dataFile, json_encode($list, JSON_PRETTY_PRINT));
-} catch (Throwable $e) {
-    // Non-fatal — continue to attempt the email.
+// 1. Save JSON
+$submissions = file_exists($dataFile) ? json_decode(file_get_contents($dataFile), true) : [];
+if (!is_array($submissions)) $submissions = [];
+$submissions[] = $record;
+file_put_contents($dataFile, json_encode($submissions, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), LOCK_EX);
+
+// 2. Save CSV
+$csvLine = sprintf('"%s","%s","%s","%s","%s","%s","%s"' . "\n",
+    str_replace('"', '""', $id),
+    str_replace('"', '""', $name),
+    str_replace('"', '""', $email),
+    str_replace('"', '""', $website),
+    str_replace('"', '""', $message),
+    str_replace('"', '""', $record['submittedAt']),
+    str_replace('"', '""', $record['ip'])
+);
+if (!file_exists($csvFile)) {
+    file_put_contents($csvFile, "ID,Name,Email,Website,Message,SubmittedAt,IP\n", LOCK_EX);
 }
+file_put_contents($csvFile, $csvLine, FILE_APPEND | LOCK_EX);
 
-if ($emailUser !== '' && $emailPass !== '') {
-    require __DIR__ . '/smtp-mailer.php';
+// 3. Send Email Notification
+$to = 'Info@medi-waves.com';
+$subject = "New Contact Form Submission from $name";
+$headers = "From: Medi Waves Website <noreply@medi-waves.com>\r\n";
+$headers .= "Reply-To: $email\r\n";
+$headers .= "MIME-Version: 1.0\r\n";
+$headers .= "Content-Type: text/html; charset=UTF-8\r\n";
 
-    $textBody = "Name: {$name}\nEmail: {$email}\n"
-        . ($website !== '' ? "Website: {$website}\n" : '')
-        . "\nMessage:\n{$message}";
+$body = "<h2>New Contact Form Submission</h2>";
+$body .= "<p><strong>Name:</strong> " . htmlspecialchars($name) . "</p>";
+$body .= "<p><strong>Email:</strong> " . htmlspecialchars($email) . "</p>";
+if ($website) $body .= "<p><strong>Website:</strong> " . htmlspecialchars($website) . "</p>";
+$body .= "<p><strong>Message:</strong></p>";
+$body .= "<p>" . nl2br(htmlspecialchars($message)) . "</p>";
 
-    $htmlBody = '<h2>New Contact Form Submission</h2>'
-        . "<p><strong>Name:</strong> " . htmlspecialchars($name) . "</p>"
-        . "<p><strong>Email:</strong> " . htmlspecialchars($email) . "</p>"
-        . ($website !== '' ? "<p><strong>Website:</strong> " . htmlspecialchars($website) . "</p>" : '')
-        . "<p><strong>Message:</strong></p><p>" . nl2br(htmlspecialchars($message)) . "</p>";
+@mail($to, $subject, $body, $headers);
 
-    smtp_send_mail([
-        'host' => 'smtp.gmail.com',
-        'port' => 587,
-        'username' => $emailUser,
-        'password' => $emailPass,
-        'from' => $emailUser,
-        'fromName' => 'Medi Waves Website',
-        'to' => $receiver,
-        'replyTo' => $email,
-        'subject' => "New Contact Form Submission from {$name}",
-        'textBody' => $textBody,
-        'htmlBody' => $htmlBody,
-    ]);
-    // Fire-and-forget semantics: a failed send never fails the API response
-    // since the submission is already saved above.
-}
-
-send_json(200, ['ok' => true, 'id' => $submission['id']]);
+echo json_encode(['ok' => true, 'id' => $id]);
