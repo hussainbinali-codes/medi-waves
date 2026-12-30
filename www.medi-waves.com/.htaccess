@@ -81,6 +81,7 @@
   RewriteRule ^baby-care-eqiupments/manual-vacuum-xtractor/?$ https://www.medi-waves.com/infant-care-delivery-room/manual-vacuum-xtractor/? [L,R=301]
   RewriteRule ^baby-care-eqiupments/digital-baby-weighing-scale-with-dual-digital-display/digital-baby-weighing-scale/?$ https://www.medi-waves.com/infant-care-delivery-room/digital-baby-weighing-scale-with-dual-digital-display/? [L,R=301]
   RewriteRule ^infant-care/infant-warmer-p-001a/?$ https://www.medi-waves.com/infant-care/radiant-warmer-p-001a/? [L,R=301]
+  RewriteRule ^infant-care/radiant-warmer(?:/(?:index\.html)?)?$ https://www.medi-waves.com/infant-care/radiant-warmer-p-001a/? [L,R=301]
   RewriteRule ^diathermy-vessel-sealer/?$ https://www.medi-waves.com/electro-surgical-unit/? [L,R=301]
   RewriteRule ^diathermy-trigger-gx/?$ https://www.medi-waves.com/electro-surgical-unit/? [L,R=301]
   RewriteRule ^gx-400/?$ https://www.medi-waves.com/electro-surgical-unit/? [L,R=301]
