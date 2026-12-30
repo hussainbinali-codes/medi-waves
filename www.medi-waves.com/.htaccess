@@ -15,11 +15,8 @@
   RewriteRule ^examination-tables(?:/(?:index\.html)?)?$ https://www.medi-waves.com/examination-couches-and-tables/? [L,R=301]
   RewriteRule ^obstetric-tables/obsteric-bed-telescopic-oht-03(?:/(?:index\.html)?)?$ https://www.medi-waves.com/obstetric-tables/obstetric-bed-telescopic-oht-03/? [L,R=301]
   RewriteRule ^bed-accessories/collaspeable-safety-side-rail-hba-04(?:/(?:index\.html)?)?$ https://www.medi-waves.com/bed-accessories/collapsible-safety-side-rail-hba-04/? [L,R=301]
-
   RewriteRule ^ms-31-syringe-pump-and-mx-infusion-workstation(?:/(?:index\.html)?)?$ https://www.medi-waves.com/infusion-pumps/syringe-pump-and-mx-infusion-workstation/? [L,R=301]
-
   RewriteRule ^blood-infusion-warmer(?:/(?:index\.html)?)?$ https://www.medi-waves.com/infusion-pumps/blood-infusion-warmer/? [L,R=301]
-
   RewriteRule ^phototherapy-unit(?:/(?:index\.html)?)?$ https://www.medi-waves.com/infant-care-delivery-room/phototherapy-unit/? [L,R=301]
   RewriteRule ^infant-incubator-p-002(?:/(?:index\.html)?)?$ https://www.medi-waves.com/infant-care-delivery-room/infant-incubator-p-002/? [L,R=301]
   RewriteRule ^mobile-electric-suction(?:/(?:index\.html)?)?$ https://www.medi-waves.com/infant-care-delivery-room/mobile-electric-suction/? [L,R=301]
@@ -55,22 +52,6 @@
   RewriteRule ^ward-equipments/bed-side-screen-3-panel-hwe-11/?$ https://www.medi-waves.com/ward-equipments/bed-side-screen/? [L,R=301]
   RewriteRule ^diathermy-touch-ix-400x/?$ https://www.medi-waves.com/electro-surgical-unit/? [L,R=301]
 
-  # Enforce single-hop HTTPS + www canonicalization for all other requests
-  RewriteCond %{HTTPS} !=on
-  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-  RewriteCond %{HTTP_HOST} ^(www\.)?medi-waves\.com$ [NC]
-  RewriteRule ^ https://www.medi-waves.com%{REQUEST_URI} [L,R=301]
-
-  RewriteCond %{HTTP_HOST} !^www\.medi-waves\.com$ [NC]
-  RewriteCond %{HTTP_HOST} ^(www\.)?medi-waves\.com$ [NC]
-  RewriteRule ^ https://www.medi-waves.com%{REQUEST_URI} [L,R=301]
-
-  # Route /api/* requests directly to backend handlers in public_html
-  RewriteRule ^api/quote/?$ api/quote.php [L,QSA]
-  RewriteRule ^api/contact/?$ api/contact.php [L,QSA]
-  RewriteRule ^api/newsletter/?$ api/newsletter.php [L,QSA]
-  RewriteRule ^api/subscribe/?$ api/newsletter.php [L,QSA]
-
   # 301-redirect legacy duplicate mirror folders (and optional /index.html) to canonical URLs
   RewriteRule ^baby-care-eqiupments/oxygen-hoods(?:/(?:index\.html)?)?$ https://www.medi-waves.com/infant-care-delivery-room/oxygen-hoods/? [L,R=301]
   RewriteRule ^baby-care-eqiupments/slow-suction-apparatus(?:/(?:index\.html)?)?$ https://www.medi-waves.com/infant-care-delivery-room/slow-suction-apparatus/? [L,R=301]
@@ -85,7 +66,7 @@
   RewriteRule ^electrosurgical-unit-zeus-vision(?:/(?:index\.html)?)?$ https://www.medi-waves.com/electro-surgical-unit/electrosurgical-unit-zeus-vision/? [L,R=301]
   RewriteRule ^child-health-monitoring-system(?:/(?:index\.html)?)?$ https://www.medi-waves.com/child-growth-monitoring/child-health-monitoring-system/? [L,R=301]
 
-  # 301-redirect 26 legacy 404 URLs to verified matching product / category pages
+  # 301-redirect legacy 404 & stub URLs to verified matching product / category pages
   RewriteRule ^ward-equipments/basin-stand/basin-stand-double-bowl-hwe-16/?$ https://www.medi-waves.com/ward-equipments/basin-stand/? [L,R=301]
   RewriteRule ^examination-table/instrument-cabinet/instrument-cabinet-hwe-40/?$ https://www.medi-waves.com/examination-table/instrument-cabinet/? [L,R=301]
   RewriteRule ^ward-equipments/laundry-and-linen-trolley/laundry-trolley-hwe-19/?$ https://www.medi-waves.com/ward-equipments/laundry-and-linen-trolley/? [L,R=301]
@@ -114,7 +95,7 @@
 
   # 301-redirect /index.html and /path/index.html -> clean / and /path/ (loop-safe via THE_REQUEST; keep ?p= shortlinks out)
   RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
-  RewriteCond %{QUERY_STRING} (^|&)(v=[a-z0-9]+|utm_source=rss)(&|$) [NC]
+  RewriteCond %{QUERY_STRING} (^|&)(v=[a-z0-9]+|utm_[a-z_]+=[^&]*)(&|$) [NC]
   RewriteRule ^index\.html$ https://www.medi-waves.com/? [L,R=301]
 
   RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
@@ -122,16 +103,32 @@
   RewriteRule ^index\.html$ https://www.medi-waves.com/ [L,R=301]
 
   RewriteCond %{THE_REQUEST} \s/+(.+)/index\.html[\s?] [NC]
-  RewriteCond %{QUERY_STRING} (^|&)(v=[a-z0-9]+|utm_source=rss)(&|$) [NC]
+  RewriteCond %{QUERY_STRING} (^|&)(v=[a-z0-9]+|utm_[a-z_]+=[^&]*)(&|$) [NC]
   RewriteRule ^(.+)/index\.html$ https://www.medi-waves.com/$1/? [L,R=301]
 
   RewriteCond %{THE_REQUEST} \s/+(.+)/index\.html[\s?] [NC]
   RewriteRule ^(.+)/index\.html$ https://www.medi-waves.com/$1/ [L,R=301]
 
-  # 301-strip legacy WooCommerce ?v=<token> and RSS feed ?utm_source=rss query strings on page URLs
+  # 301-strip legacy WooCommerce ?v=<token> and ?utm_* query strings on page URLs
   RewriteCond %{REQUEST_URI} !\.(css|js|jpg|jpeg|png|gif|webp|svg|ico|pdf|woff2?|json|xml|txt|php)$ [NC]
-  RewriteCond %{QUERY_STRING} (^|&)(v=[a-z0-9]+|utm_source=rss)(&|$) [NC]
+  RewriteCond %{QUERY_STRING} (^|&)(v=[a-z0-9]+|utm_[a-z_]+=[^&]*)(&|$) [NC]
   RewriteRule ^(.*)$ https://www.medi-waves.com/$1? [L,R=301]
+
+  # Enforce single-hop HTTPS + www canonicalization for all other requests
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP_HOST} ^(www\.)?medi-waves\.com$ [NC]
+  RewriteRule ^ https://www.medi-waves.com%{REQUEST_URI} [L,R=301]
+
+  RewriteCond %{HTTP_HOST} !^www\.medi-waves\.com$ [NC]
+  RewriteCond %{HTTP_HOST} ^(www\.)?medi-waves\.com$ [NC]
+  RewriteRule ^ https://www.medi-waves.com%{REQUEST_URI} [L,R=301]
+
+  # Route /api/* requests directly to backend handlers in public_html
+  RewriteRule ^api/quote/?$ api/quote.php [L,QSA]
+  RewriteRule ^api/contact/?$ api/contact.php [L,QSA]
+  RewriteRule ^api/newsletter/?$ api/newsletter.php [L,QSA]
+  RewriteRule ^api/subscribe/?$ api/newsletter.php [L,QSA]
 </IfModule>
 
 # Custom 404 page
