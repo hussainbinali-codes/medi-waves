@@ -88,10 +88,12 @@
   RewriteRule ^diathermy-touch-fx-400x/?$ https://www.medi-waves.com/electro-surgical-unit/? [L,R=301]
   RewriteRule ^about-us(?:/our-professionals)?/?$ https://www.medi-waves.com/about/? [L,R=301]
   RewriteRule ^quality/?$ https://www.medi-waves.com/certificates/? [L,R=301]
+  RewriteRule ^our-services(?:/(?:index\.html)?)?$ https://www.medi-waves.com/products/? [L,R=301]
   RewriteRule ^baby-care/?$ https://www.medi-waves.com/infant-care-delivery-room/? [L,R=301]
   RewriteRule ^blood-pressure-monitor\.html$ https://www.medi-waves.com/blood-pressure-monitor/? [L,R=301]
   RewriteRule ^soft-touch-doppler(?:/(?:index\.html)?)?$ https://www.medi-waves.com/infant-care-delivery-room/digital-fetal-doppler/? [L,R=301]
   RewriteRule ^infant-care/fetal-monitor-bt-350(?:/(?:index\.html)?)?$ https://www.medi-waves.com/infant-care-delivery-room/? [L,R=301]
+  RewriteRule ^infant-care/infant-incubator-p-002(?:/(?:index\.html)?)?$ https://www.medi-waves.com/infant-care-delivery-room/infant-incubator-p-002/? [L,R=301]
   RewriteRule ^infant-care(?:/(?:index\.html)?)?$ https://www.medi-waves.com/infant-care-delivery-room/? [L,R=301]
 
   # 301-redirect /index.html and /path/index.html -> clean / and /path/ (loop-safe via THE_REQUEST; keep ?p= shortlinks out)
